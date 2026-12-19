@@ -15,6 +15,19 @@
 .language-switch{display:flex;align-items:center;gap:3px;border:1px solid #ffffff5c;border-radius:9px;padding:3px;font-size:13px;white-space:nowrap}.language-switch a,.language-switch span{padding:5px 9px;border-radius:6px}.language-switch a{color:#fff}.language-switch span{background:var(--accent);color:#174435;font-weight:700}.top-actions{display:flex;gap:8px;align-items:center}.group-intro{border-left:4px solid var(--green);padding:9px 14px;margin:28px 0 14px}.group-intro h2{font-size:25px;line-height:1.2;letter-spacing:-.025em;margin:0 0 5px}.group-intro p{margin:0;color:var(--muted);font-size:15px}.steps{margin:0 0 19px}.steps h3,.contrast h3{font-size:15px;color:var(--green);margin:0 0 7px}.steps ol{padding-left:22px;margin:0}.steps li{padding-left:4px}.steps li+li{margin-top:9px}.contrast{margin:18px 0 0}.contrast-label{font-size:13px;color:var(--muted);margin:4px 0}.contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contrast-grid>div{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}.contrast-grid p{margin:3px 0 0;font-weight:600}.contrast-grid small{font-weight:700;color:var(--muted)}.contrast-grid .incorrect{border-left:3px solid #c65d55}.contrast-grid .correct{border-left:3px solid var(--green)}.footer p{margin:6px 0}.footer a{text-decoration:underline}.top .brand{min-width:0}
 @media(max-width:520px){.top{align-items:flex-start;flex-wrap:wrap;gap:12px}.top-actions{margin-left:auto}.language-switch a,.language-switch span{padding:4px 7px}.steps{font-size:15px}.contrast-grid p{font-size:14px}.group-intro h2{font-size:22px}.brand{font-size:12px}.print{white-space:nowrap}}
 @media print{.language-switch{display:none}.group-intro{break-after:avoid}.contrast-grid{break-inside:avoid}.group-intro[hidden]{display:block!important}}
+
+/* Topic navigation stays reachable on long articles and respects device safe areas. */
+body.has-topic-nav{padding-bottom:calc(85px + env(safe-area-inset-bottom, 0px))}
+.topic-navigation{position:fixed;z-index:20;bottom:calc(8px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 28px #10282035}
+.topic-navigation button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--green);font-size:14px;font-weight:650;white-space:nowrap}
+.topic-navigation button:not(:disabled):hover{border-color:var(--green)}
+.topic-navigation button:disabled{opacity:.4;cursor:default;background:var(--paper)}
+.topic-navigation .current-topic{min-width:0;text-align:center;line-height:1.25}
+.topic-navigation .current-topic strong{display:block;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-navigation .current-topic small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.mobile-links a.active{font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
+@media(max-width:420px){.topic-navigation{gap:6px;padding:7px}.topic-navigation button{font-size:12px;padding:7px 9px}.topic-navigation .current-topic strong{font-size:12px}}
+@media print{body.has-topic-nav{padding-bottom:0}.topic-navigation{display:none!important}}
 </style>
 </head>
 <body>
@@ -24,21 +37,231 @@
 <div class="toolbar"><div class="search-row"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search grammar, e.g. passive, V2, som" aria-label="Search cheatsheet" autocomplete="off"></label><button type="button" id="clear" class="clear">Clear</button></div><div class="filters" aria-label="Filter by topic"><button type="button" class="filter" data-group="All" aria-pressed="true">All</button><!--GROUPS--></div><p class="status" id="status" aria-live="polite">All grammar topics</p></div>
 <div id="topics"><!--CONTENT--></div><div id="empty" class="empty" hidden><strong>No matching topics</strong><p>Try a different grammar term or clear the filters.</p></div>
 </main></div><footer class="footer">English–Norwegian grammar reference · Bokmål<p>Further reading: <a href="https://www.ntnu.edu/now2">Norwegian on the Web (NTNU)</a> · <a href="https://ordbokene.no/">Norwegian dictionaries</a></p></footer>
+<nav id="topic-navigation" class="topic-navigation" aria-label="Topic navigation" hidden>
+<button type="button" id="previous-topic" aria-label="Previous topic" disabled><span aria-hidden="true">←</span><span>Previous</span></button>
+<div class="current-topic"><strong id="current-topic-title"></strong><small id="current-topic-position"></small></div>
+<button type="button" id="next-topic" aria-label="Next topic" disabled><span>Next</span><span aria-hidden="true">→</span></button>
+</nav>
 <script>
-const sections=[...document.querySelectorAll('.topic')], nav=document.querySelector('#nav'), mobile=document.querySelector('#mobile-nav'), search=document.querySelector('#search'), status=document.querySelector('#status'), filters=[...document.querySelectorAll('.filter')];
-let group='All';
-for(const a of nav.querySelectorAll('a')) mobile.append(a.cloneNode(true));
-function normalize(s){return s.toLocaleLowerCase().normalize('NFC')}
-function apply(){const terms=normalize(search.value).trim().split(/\s+/).filter(Boolean);let n=0;for(const s of sections){const show=(group==='All'||s.dataset.group===group)&&terms.every(t=>normalize(s.textContent).includes(t));s.hidden=!show;if(show)n++;for(const a of document.querySelectorAll('[data-target="'+s.id+'"]'))a.hidden=!show;}for(const g of nav.querySelectorAll('.nav-group'))g.hidden=[...g.querySelectorAll('a')].every(a=>a.hidden);for(const intro of document.querySelectorAll('[data-group-intro]'))intro.hidden=!sections.some(s=>s.dataset.group===intro.dataset.groupIntro&&!s.hidden);status.textContent=n+' of '+sections.length+' topics';document.querySelector('#empty').hidden=n!==0;}
-function reset(){group='All';search.value='';for(const f of filters)f.setAttribute('aria-pressed',String(f.dataset.group==='All'));apply();}
-for(const f of filters)f.addEventListener('click',()=>{group=f.dataset.group;for(const x of filters)x.setAttribute('aria-pressed',String(x===f));apply()});
-search.addEventListener('input',apply);document.querySelector('#clear').addEventListener('click',()=>{reset();search.focus()});
+const sections=[...document.querySelectorAll('.topic')];
+const sectionById=new Map(sections.map(s=>[s.id,s]));
+const nav=document.querySelector('#nav'), mobile=document.querySelector('#mobile-nav');
+const search=document.querySelector('#search'), status=document.querySelector('#status');
+const filters=[...document.querySelectorAll('.filter')], allowedGroups=new Set(filters.map(f=>f.dataset.group));
+const empty=document.querySelector('#empty'), navigation=document.querySelector('#topic-navigation');
+const previous=document.querySelector('#previous-topic'), next=document.querySelector('#next-topic');
+const title=document.querySelector('#current-topic-title'), position=document.querySelector('#current-topic-position');
+const switchLink=document.querySelector('#switch-language'), switchPath=switchLink.getAttribute('href');
+const toc=document.querySelector('.mobile-toc');
+for(const link of nav.querySelectorAll('a')) mobile.append(link.cloneNode(true));
+const tocLinks=[...document.querySelectorAll('[data-target]')];
+const groupIntros=[...document.querySelectorAll('[data-group-intro]')];
+const navGroups=[...nav.querySelectorAll('.nav-group')];
+const normalize=s=>s.toLocaleLowerCase().normalize('NFC');
+const searchable=new Map(sections.map(s=>[s.id,normalize(s.textContent)]));
+let group='All', visible=sections.slice(), currentId=null, searchEditing=false;
+let scrollTimer=null, framePending=false, lastAppliedUrl='', restorationPending=false;
+
+function markCurrent(id){
+    if(!id || !visible.some(s=>s.id===id)) id=visible[0]?.id ?? null;
+    currentId=id;
+    const index=visible.findIndex(s=>s.id===id);
+    for(const link of tocLinks){
+        const active=link.dataset.target===id;
+        link.classList.toggle('active',active);
+        if(active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+    }
+    navigation.hidden=index<0;
+    document.body.classList.toggle('has-topic-nav',index>=0);
+    previous.disabled=index<=0;
+    next.disabled=index<0 || index>=visible.length-1;
+    title.textContent=index>=0?visible[index].querySelector('h2').textContent:'';
+    title.title=title.textContent;
+    position.textContent=index>=0?(index+1)+' / '+visible.length:'';
+}
+
+function trackCurrent(){
+    // Pick the topic covering a point near the top of the viewport; scrolling does
+    // not create a new history entry.
+    const guide=Math.max(24,Math.min(window.innerHeight*0.24,160));
+    if(window.scrollY>0 && document.documentElement.scrollHeight-window.scrollY-window.innerHeight<=8){
+        markCurrent(visible.at(-1)?.id);
+        return;
+    }
+    let candidate=visible[0];
+    for(const s of visible){
+        if(s.getBoundingClientRect().top<=guide) candidate=s;
+        else break;
+    }
+    markCurrent(candidate?.id);
+}
+
+function apply(){
+    const terms=normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    visible=sections.filter(s=>{
+        const show=(group==='All'||s.dataset.group===group)&&terms.every(t=>searchable.get(s.id).includes(t));
+        s.hidden=!show;
+        return show;
+    });
+    const visibleIds=new Set(visible.map(s=>s.id));
+    for(const link of tocLinks) link.hidden=!visibleIds.has(link.dataset.target);
+    for(const item of navGroups) item.hidden=[...item.querySelectorAll('a')].every(a=>a.hidden);
+    for(const intro of groupIntros) intro.hidden=!visible.some(s=>s.dataset.group===intro.dataset.groupIntro);
+    for(const f of filters) f.setAttribute('aria-pressed',String(f.dataset.group===group));
+    const n=visible.length;
+    status.textContent=n+' of '+sections.length+' topics';
+    empty.hidden=n!==0;
+    trackCurrent();
+}
+
+function hashId(){
+    try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}
+}
+function readUrl(){
+    const params=new URLSearchParams(location.search);
+    const requestedGroup=params.get('group')||'All';
+    group=allowedGroups.has(requestedGroup)?requestedGroup:'All';
+    search.value=params.get('q')||'';
+}
+function pageUrl(id=''){
+    const url=new URL(location.href);
+    if(group==='All') url.searchParams.delete('group');
+    else url.searchParams.set('group',group);
+    if(search.value.trim()) url.searchParams.set('q',search.value.trim());
+    else url.searchParams.delete('q');
+    url.hash=id||'';
+    return url;
+}
+function updateLanguageLink(){
+    switchLink.href=switchPath+location.search+location.hash;
+}
+function saveScroll(){
+    clearTimeout(scrollTimer);
+    // Store viewport position on the current history entry without adding entries.
+    if(history.state?.grammarScroll!==window.scrollY)history.replaceState({...history.state,grammarScroll:window.scrollY},'');
+}
+function commitUrl(url,replace=false){
+    if(url.href===location.href){lastAppliedUrl=location.href;updateLanguageLink();return;}
+    if(!replace) saveScroll();
+    history[replace?'replaceState':'pushState']({grammarScroll:null},'',url);
+    lastAppliedUrl=location.href;
+    updateLanguageLink();
+}
+function scrollToTopic(s,focus=false){
+    s.scrollIntoView({block:'start',behavior:'auto'});
+    markCurrent(s.id);
+    if(focus){
+        const heading=s.querySelector('h2');
+        heading.tabIndex=-1;
+        heading.focus({preventScroll:true});
+    }
+    saveScroll();
+}
+function goToTopic(id,focus=false){
+    const s=sectionById.get(id);
+    if(!s || s.hidden) return;
+    searchEditing=false;
+    commitUrl(pageUrl(id));
+    scrollToTopic(s,focus);
+}
+
+for(const f of filters) f.addEventListener('click',()=>{
+    if(group===f.dataset.group)return;
+    searchEditing=false;
+    group=f.dataset.group;
+    commitUrl(pageUrl());
+    apply();
+    saveScroll();
+});
+search.addEventListener('input',()=>{
+    const url=pageUrl();
+    if(url.href!==location.href){
+        commitUrl(url,searchEditing);
+        searchEditing=true;
+    }
+    apply();
+    saveScroll();
+});
+search.addEventListener('blur',()=>{searchEditing=false});
+document.querySelector('#clear').addEventListener('click',()=>{
+    searchEditing=false;
+    group='All';
+    search.value='';
+    commitUrl(pageUrl());
+    apply();
+    saveScroll();
+    search.focus();
+});
 document.querySelector('#print').addEventListener('click',()=>window.print());
-mobile.addEventListener('click',e=>{if(e.target.closest('a')) document.querySelector('.mobile-toc').open=false});
-function onHash(){const id=decodeURIComponent(location.hash.slice(1));const s=sections.find(x=>x.id===id);if(s&&s.hidden){reset();s.scrollIntoView()}}
-window.addEventListener('hashchange',onHash);apply();onHash();
-const switchLink=document.querySelector('#switch-language');const switchPath=switchLink.getAttribute('href');function updateLanguageLink(){switchLink.href=switchPath+location.hash}window.addEventListener('hashchange',updateLanguageLink);updateLanguageLink();
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting);if(!visible.length)return;const id=visible[0].target.id;for(const a of nav.querySelectorAll('a')){const current=a.dataset.target===id;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}},{rootMargin:'-12% 0px -60% 0px'});sections.forEach(s=>observer.observe(s));}
+
+document.addEventListener('click',e=>{
+    const link=e.target.closest('a[href^="#"]');
+    if(!link || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)return;
+    const id=link.getAttribute('href').slice(1);
+    if(!sectionById.has(id))return;
+    e.preventDefault();
+    toc.open=false;
+    goToTopic(id,true);
+});
+previous.addEventListener('click',()=>{
+    const index=visible.findIndex(s=>s.id===currentId);
+    if(index>0)goToTopic(visible[index-1].id);
+});
+next.addEventListener('click',()=>{
+    const index=visible.findIndex(s=>s.id===currentId);
+    if(index>=0 && index<visible.length-1)goToTopic(visible[index+1].id);
+});
+
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function restoreUrl(initial=false){
+    clearTimeout(scrollTimer);
+    searchEditing=false;
+    readUrl();
+    const id=hashId(), target=sectionById.get(id);
+    apply();
+    // A pasted or external direct anchor should always be reachable, even if
+    // its section is excluded by an incompatible query or category.
+    if(target?.hidden){
+        group='All';search.value='';apply();
+        commitUrl(pageUrl(id),true);
+    }
+    const saved=history.state?.grammarScroll;
+    if(typeof saved==='number' && Number.isFinite(saved)){
+        window.scrollTo(0,saved);
+        trackCurrent();
+    }else if(target && !target.hidden){
+        scrollToTopic(target);
+    }else if(!initial){
+        window.scrollTo(0,0);
+        trackCurrent();
+    }
+    lastAppliedUrl=location.href;
+    updateLanguageLink();
+    saveScroll();
+}
+window.addEventListener('popstate',()=>{
+    restorationPending=true;
+    restoreUrl();
+    restorationPending=false;
+});
+window.addEventListener('hashchange',()=>{
+    // A traversal may dispatch both popstate and hashchange. Do not restore twice.
+    if(location.href!==lastAppliedUrl)restoreUrl();
+});
+window.addEventListener('scroll',()=>{
+    if(!framePending){
+        framePending=true;
+        requestAnimationFrame(()=>{framePending=false;trackCurrent()});
+    }
+    if(!restorationPending){
+        clearTimeout(scrollTimer);
+        scrollTimer=setTimeout(saveScroll,140);
+    }
+},{passive:true});
+window.addEventListener('resize',trackCurrent);
+window.addEventListener('pagehide',saveScroll);
+restoreUrl(true);
 </script>
 </body>
 </html>
