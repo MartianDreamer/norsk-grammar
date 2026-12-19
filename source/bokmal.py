@@ -1,73 +1,23 @@
 # Bokmål explanations and translated reference labels.
 # Example sentences remain side-by-side, so English learners never lose the mapping.
 TRANSLATIONS = {
-"tenses": ("Norsk har færre ulike tidsformer enn engelsk. Verbet endres ikke etter subjektet.", [
-"Vi bruker samme form med jeg, du, han, vi og de.",
-"Norsk bruker som regel vanlige tidsformer om pågående handlinger. For å framheve at noe pågår, kan man si holder på å jobbe.",
-"Skal uttrykker ofte en plan eller hensikt. Vil kan uttrykke ønske, vilje eller en forventning. Kommer til å brukes også ofte om framtidige hendelser.",
-"Bruk preteritum om et avsluttet tidspunkt i fortiden (Jeg jobbet i går). Presens perfektum knytter fortiden til nåtiden (Jeg har jobbet her i tre år)."
-]),
-"word-order": ("I vanlige helsetninger står det finitte verbet på andre plass (V2), men det trenger ikke være det andre ordet.", [
-"Helsetning: subjekt eller adverbial + finitt verb + resten av setningen. I ja/nei-spørsmål står det finitte verbet først.",
-"I vanlige leddsetninger kommer subjektet foran setningsadverb som ikke og det finitte verbet. Norsk bruker ikke et hjelpeverb som engelsk do i spørsmål og nektelser."
-]),
-"nouns": ("På bokmål viser artikkelen i ubestemt entall hvilket kjønn substantivet har. Bestemt form markeres vanligvis med en endelse.", [
-"Hunkjønnsord kan også bøyes som hankjønnsord på bokmål: en bok / boken er også riktig.",
-"Flertallsbøyningen varierer. Noen ord er uregelmessige, som bøker, og andre er like i ubestemt entall og flertall, som hus."
-]),
-"adjectives": ("Adjektiv bøyes etter substantivets kjønn, tall og bestemthet.", [
-"Når et adjektiv står foran et bestemt substantiv, bruker vi vanligvis dobbel bestemthet: den store bilen.",
-"De fleste adjektiv får -t i intetkjønn entall og -e i flertall og bestemt form. Det finnes unntak."
-]),
-"pronouns": ("Norsk skiller mellom subjektsform og objektsform. Eiendomsord som bøyes etter substantivet, vises her med de vanligste formene.", [
-"Refleksive objektsformer: meg, deg, seg, oss, dere, seg. Eksempel: Han vasker seg (He washes himself)."
-]),
-"possessives": ("Eiendomsord står vanligvis etter substantivet i bestemt form, men de kan også stå foran substantivet i ubestemt form.", [
-"Sin, si, sitt og sine viser vanligvis tilbake til et subjekt i tredje person i samme setning, og bøyes etter det som eies, ikke etter eieren.",
-"Når eiendomsordet står foran, framhever det ofte eierskapet (min bil)."
-]),
-"demonstratives": ("Pekeord bøyes etter kjønn og tall. Substantivet står vanligvis i bestemt form.", [
-"Her og der kan framheve nærhet eller avstand: denne bilen her, den bilen der."
-]),
-"modals": ("I likhet med engelsk bruker norsk vanligvis infinitiv uten å etter modalverb.", [
-"May kan uttrykke mulighet (kan) eller tillatelse (får / får lov til å)."
-]),
-"infinitives": ("Engelske konstruksjoner med -ing tilsvarer ofte en norsk å-infinitiv eller en leddsetning.", [
-"Noen verb krever å (liker å lese), men modalverb gjør det ikke (vil lese).",
-"Engelske verbalsubstantiv kan også tilsvare norske substantiv: reading → lesing."
-]),
-"passive": ("Bli + perfektum partisipp uttrykker en handling. Være + perfektum partisipp beskriver ofte en tilstand. S-passiv er vanlig etter modalverb og i instruksjoner.", [
-"Bli-passiv bøyes ved hjelp av blir, ble, har blitt osv.",
-"S-passiv beskriver ofte instrukser, regler eller generelle prosesser: Søknaden sendes elektronisk.",
-"Ikke alle verb med -s er vanlige passiver. Trives, synes og møtes har andre funksjoner."
-]),
-"conjunctions": ("Konjunksjoner binder sammen likeverdige ledd, mens subjunksjoner innleder leddsetninger.", [
-"Bruk da om en bestemt hendelse eller periode i fortiden, og når om gjentakelser eller hendelser i nåtid og framtid.",
-"Og, men og eller er konjunksjoner. De andre eksemplene her innleder som regel leddsetninger."
-]),
-"expressions": ("Vanlige grammatiske uttrykk kan ikke alltid oversettes ord for ord.", []),
-"relative": ("Norsk bruker vanligvis som både om personer og ting. Som kan utelates når det er objekt, men ikke når det er subjekt.", [
-"Hvis i betydningen whose er ganske formelt. I dagligtale kan man ofte formulere setningen annerledes, for eksempel kvinnen som har en sønn som bor her.",
-"På norsk står preposisjonen ofte til slutt: personen jeg snakker med (the person I am talking to)."
-]),
-"conditionals": ("De engelske betingelsestypene har nære norske motsvarigheter. Vanlige hvis-setninger følger leddsetningsordstilling.", [
-"Type 0: hvis + presens → presens. Type 1: hvis + presens → presens eller skal / vil + infinitiv.",
-"Type 2: hvis + preteritum → ville + infinitiv eller perfektum partisipp (ville kjøpe / ville kjøpt).",
-"Type 3: hvis + hadde + perfektum partisipp → ville ha + perfektum partisipp (ville ha hjulpet). Ha utelates ofte i denne konstruksjonen.",
-"Når hvis-setningen står først, gjør V2-regelen at det finitte verbet kommer foran subjektet i hovedsetningen: Hvis jeg har tid, skal jeg …"
-]),
-"reported": ("Utsagn innledes med at, ja/nei-spørsmål med om, og andre spørsmål beholder spørreordet. Indirekte spørsmål følger leddsetningsordstilling.", [
-"Tidsforskyvning er vanlig etter et utsagnsverb i fortid: er → var, jobber → jobbet, har → hadde, vil → ville, skal → skulle, kan → kunne, må → måtte.",
-"Tidsforskyvning er ikke alltid nødvendig hvis det som ble sagt, fortsatt er sant.",
-"Tilpass pronomen og uttrykk for tid og sted ved behov: jeg → han/hun, i dag → den dagen."
-]),
-"noun-clauses": ("En substantivisk leddsetning fungerer som subjekt eller objekt. På norsk bruker vi ofte at, om eller et spørreord.", [
-"At kan ofte utelates etter vanlige verb som tror, vet og håper.",
-"Bruk om i indirekte ja/nei-spørsmål og hvis i betingelsessetninger.",
-"Når hvem eller hva selv er subjekt i et indirekte spørsmål, legger vi til som: Hvem kommer? → Jeg vet hvem som kommer. Hva skjedde? → Jeg vet hva som skjedde. Hvis spørreordet er objekt, bruker vi ikke som: Hvem elsker du? → Jeg vet hvem du elsker.",
-"Nektelsen står vanligvis foran det finitte verbet: Han kommer ikke → Jeg vet at han ikke kommer."
-]),
-"key-differences": ("En rask huskeliste for å gjøre engelske konstruksjoner om til naturlig norsk bokmål.", [])
+"tenses": ('Norsk bruker samme verbform for alle subjekt og har vanligvis ingen egen progressiv tidsform.', ['Bruk preteritum om avsluttede hendelser; har + partisipp knytter fortid til nåtid.', 'Skal uttrykker ofte planer; vil uttrykker ønske, vilje eller forventning; kommer til å brukes ofte om framtid.', 'Holder på å framhever en pågående handling.']),
+"word-order": ('Helsetninger følger V2: Det finitte verbet står på andre plass, også etter et innledende ledd.', ['Helsetning: Jeg jobber ikke. Leddsetning: fordi jeg ikke jobber.', 'Ja/nei-spørsmål begynner med verbet: Jobber du? Ikke noe hjelpeverb tilsvarende do.']),
+"nouns": ('Lær substantivet med kjønn: en, ei eller et. Bestemthet uttrykkes vanligvis med endelser.', ['Hunkjønnsord kan også bøyes som hankjønn: en bok / boken.', 'Lær uregelmessig flertall: bok → bøker; hus → hus.']),
+"adjectives": ('Adjektiv bøyes etter kjønn, tall og bestemthet: stor, stort, store.', ['Vanligvis -t i intetkjønn entall og -e i flertall og bestemt form.', 'Bestemt frase: den store bilen (dobbel bestemthet).']),
+"pronouns": ('Subjekts- og objektsformer er ulike, som på engelsk. Eiendomsord kan samsvarsbøyes.', ['Refleksive objektsformer: meg, deg, seg, oss, dere, seg.']),
+"possessives": ('Sett vanligvis eiendomsordet etter et bestemt substantiv: bilen min. Foran substantivet: min bil.', ['Sin, si, sitt, sine viser tilbake til subjektet i tredje person i samme leddsetning eller helsetning.', 'Et foranstilt eiendomsord framhever ofte eierskapet.']),
+"demonstratives": ('Pekeord bøyes etter kjønn og tall; substantivet som følger, står i bestemt form.', ['Denne/den i hankjønn og hunkjønn; dette/det i intetkjønn; disse/de i flertall.', 'Her/der kan framheve avstand: denne bilen her, den bilen der.']),
+"modals": ('Bruk infinitiv uten å etter modalverb: kan svømme, bør lese.', ['Kan uttrykker mulighet; får eller får lov til å uttrykker tillatelse.']),
+"infinitives": ('Engelske -ing-komplement tilsvarer ofte å + infinitiv: I like reading → Jeg liker å lese.', ['Utelat å etter modalverb: vil lese. Et verbalsubstantiv kan være lesing.']),
+"passive": ('Bli + partisipp beskriver en handling; være + partisipp beskriver ofte en tilstand.', ['S-passiv er vanlig etter modalverb og i instrukser: må repareres, sendes elektronisk.', 'Ikke alle s-verb er passive: trives, synes, møtes.']),
+"conjunctions": ('Og, men og eller binder sammen likeverdige ledd. Subjunksjoner som at, fordi og hvis innleder leddsetninger.', ['Da: en bestemt hendelse i fortid. Når: gjentatte, generelle eller framtidige hendelser.']),
+"expressions": ('Lær disse vanlige konstruksjonene som hele uttrykk, ikke ord for ord.', []),
+"relative": ('Bruk som om både personer og ting; utelat det bare når det er objekt.', ['Whose = hvis (formelt); i dagligtale formuleres det ofte annerledes.', 'En preposisjon kan stå til slutt: personen jeg snakker med.']),
+"conditionals": ('Hvis innleder en betingelse. Står hvis-setningen først, følger hovedsetningen V2: Hvis jeg har tid, skal jeg …', ['0: presens → presens. 1: presens → presens / skal / vil + infinitiv.', '2: preteritum → ville + infinitiv eller partisipp.', '3: hadde + partisipp → ville ha + partisipp. Ha utelates ofte.']),
+"reported": ('Bruk at for utsagn, om for ja/nei-spørsmål og spørreordet for andre indirekte spørsmål.', ['Tidsforskyvning er vanlig etter et utsagnsverb i fortid: er → var; har → hadde; vil → ville; skal → skulle; kan → kunne; må → måtte.', 'Behold opprinnelig tid hvis utsagnet fortsatt er sant; tilpass pronomen og tidsuttrykk.', 'Indirekte spørsmål har leddsetningsordstilling.']),
+"noun-clauses": ('En substantivisk leddsetning fungerer som subjekt eller objekt og innledes med at, om eller et spørreord.', ['At kan ofte utelates etter tror, vet, håper.', 'Indirekte ja/nei-spørsmål: om. Betingelse: hvis (eller om/dersom).', 'Legg til som etter et spørreord som er subjekt; bruk leddsetningsordstilling: hvem som ikke kommer.']),
+"key-differences": ('De viktigste forskjellene mellom engelsk og norsk.', [])
 }
 HEADERS = {"English":"Engelsk","Norwegian":"Norsk","Tense":"Tidsform","Structure":"Setningstype","Masculine":"Hankjønn","Feminine":"Hunkjønn","Neuter":"Intetkjønn","Subject":"Subjekt","Object":"Objekt","Possessive":"Eiendomsord","Type":"Type","Clause type":"Leddsetningstype","English feature":"Engelsk trekk","Norwegian rule":"Norsk regel"}
 ROW_LABELS = {

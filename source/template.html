@@ -28,10 +28,11 @@ body.has-topic-nav{padding-bottom:calc(85px + env(safe-area-inset-bottom, 0px))}
 .mobile-links a.active{font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
 @media(max-width:420px){.topic-navigation{gap:6px;padding:7px}.topic-navigation button{font-size:12px;padding:7px 9px}.topic-navigation .current-topic strong{font-size:12px}}
 @media print{body.has-topic-nav{padding-bottom:0}.topic-navigation{display:none!important}}
+.rules{margin:0 0 16px;padding-left:21px;font-size:15px}.rules li+li{margin-top:4px}.topic .summary{margin:14px 0 12px}.rules li::marker{color:var(--green)}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="top"><div class="brand"><span class="mark">N</span> NORSK GRAMMAR</div><div class="top-actions"><!--SWITCH--><button class="print" id="print" type="button">Print / PDF</button></div></div><div class="hero"><div class="kicker">English → Norwegian Bokmål</div><h1>Grammar, mapped.</h1><p>A practical cheatsheet for turning familiar English grammar into natural Norwegian, with side-by-side examples and the rules that matter.</p></div></div></header>
+<header class="mast"><div class="wrap"><div class="top"><div class="brand"><span class="mark">N</span> NORSK GRAMMAR</div><div class="top-actions"><!--SWITCH--><button class="print" id="print" type="button">Print / PDF</button></div></div><div class="hero"><div class="kicker">English → Norwegian Bokmål</div><h1>Grammar, mapped.</h1><p>English-to-Norwegian grammar rules and examples.</p></div></div></header>
 <div class="wrap layout"><aside class="sidebar"><nav aria-label="Contents" id="nav"><!--NAV--></nav></aside>
 <main><details class="mobile-toc"><summary>Contents</summary><nav class="mobile-links" aria-label="Mobile contents" id="mobile-nav"></nav></details>
 <div class="toolbar"><div class="search-row"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search grammar, e.g. passive, V2, som" aria-label="Search cheatsheet" autocomplete="off"></label><button type="button" id="clear" class="clear">Clear</button></div><div class="filters" aria-label="Filter by topic"><button type="button" class="filter" data-group="All" aria-pressed="true">All</button><!--GROUPS--></div><p class="status" id="status" aria-live="polite">All grammar topics</p></div>
