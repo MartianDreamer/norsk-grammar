@@ -41,12 +41,19 @@ section("key-differences","Key differences","Viktige forskjeller","Reference","A
 ("Continuous tense","Usually use the simple tense."),("Questions and negatives","No auxiliary do."),("Main clauses","Finite verb in second position (V2)."),("Subordinate clauses","Subject + sentence adverb + finite verb."),("Nouns","Gender and suffixed definiteness."),("Adjectives","Gender, number and definite agreement."),("Definite adjective phrases","Double definiteness: den store bilen."),("Possessives","Reflexive sin, si, sitt, sine.")],headers=("English feature","Norwegian rule"))
 from bokmal import TRANSLATIONS, HEADERS, ROW_LABELS, KEY_ROWS, GROUPS
 from specific import specific
+from expanded import expanded
 
 def add_specific(id,en,no,en_summary,no_summary,rows,steps,mistakes):
     section(id,en,no,"Norwegian-specific",en_summary,rows)
     topics[-1].update(nb_summary=no_summary,steps=steps,mistakes=mistakes)
 
 specific(add_specific)
+
+def add_expanded(id,en,no,group,en_summary,no_summary,rows,steps,mistakes):
+    section(id,en,no,group,en_summary,rows)
+    topics[-1].update(nb_summary=no_summary,steps=steps,mistakes=mistakes)
+
+expanded(add_expanded)
 groups=list(GROUPS)
 
 def E(s):

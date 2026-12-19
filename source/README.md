@@ -11,6 +11,7 @@ python3 source/build.py
 - build.py: general grammar topics and page renderer
 - bokmal.py: Bokmål versions of the general explanations and labels
 - specific.py: beginner-focused explanations of Norwegian-specific grammar features in both languages
+- expanded.py: additional grammar, word formation, comparison and constructions in both languages
 - template.html: page layout, styles and browser interactions
 
 Commit the regenerated HTML files alongside their source. GitHub Pages serves the files directly; Python is not needed on the hosting server.
